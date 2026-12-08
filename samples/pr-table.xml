@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:prk="http://datex2.eu/schema/3/parking" xmlns:fac="http://datex2.eu/schema/3/facilities" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="prk:ParkingTablePublication" lang="cs" modelBaseVersion="3" profileName="cz-ndic_d2-city-parking-table" profileVersion="1.0">
   <!-- tag::header[] -->
-  <com:feedType>x-source:cz-ndic_d2-city-parking-table-pull-v1</com:feedType>
+  <com:feedType>x-source:cz-ndic_d2-city-parking-table-pull</com:feedType>
   <com:publicationTime>2026-10-01T16:30:41+02:00</com:publicationTime>
   <com:publicationCreator>
     <com:country>cz</com:country>
