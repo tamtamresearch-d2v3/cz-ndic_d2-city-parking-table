@@ -97,6 +97,30 @@ Každé parkoviště je jeden element `hierarchyElementGeneral` typu `prk:Place`
 include::{samplesdir}/pr-table.xml[tag=place,indent=0]
 ----
 
+[[zpracovani]]
+=== Zpracování u odběratele
+
+* *Tabulky:* publikace obsahuje tabulky parkovišť P+R a ostatních parkovišť, každou s identifikátorem a verzí;
+  parkoviště, které v nové verzi tabulky chybí, bylo zrušeno, nezměněné parkoviště si ponechává identifikátor
+  i verzi (<<tabulka>>).
+* *Vazba na stav:* stavová publikace `x-format:cz-ndic_d2-city-parking-status-v1.0` odkazuje na tabulku
+  a parkoviště identifikátorem a verzí.
+* *Poloha:* pro zobrazení slouží bod `coordinatesForDisplay`; liniové metody popisují úsek komunikace, na kterém
+  bod leží (<<polohy>>).
+* *Nepovinné údaje:* kapacita, provozovatel a provozní doba se uvádějí, jsou-li známy; chybějící údaj je neznámý
+  (<<parkoviste>>).
+include::{kitdir}/shared/cs/zpracovani.adoc[]
+
+[[validace]]
+=== Validace
+
+include::{kitdir}/shared/cs/validace.adoc[]
+* jedinečnost identifikátoru tabulky a parkoviště; tabulka i parkoviště mají identifikátor a verzi (<<tabulka>>),
+* `layer` = `0` a `type` = `place`; u parkoviště P+R `operatingPattern` typu `prk:UsageScenario` s `type` =
+  `parkAndRide` (<<parkoviste>>),
+* polohu: `loc:SingleRoadLinearLocation` s `coordinatesForDisplay`, OpenLR jen s `firstDirection` a jedním
+  úsekem Global Network (dva jen na hranici úseků); bod leží na popsaném úseku (<<polohy>>).
+
 [[polohy]]
 == Popisování poloh
 

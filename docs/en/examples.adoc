@@ -1,6 +1,6 @@
 == Message examples
 
-The samples are part of the specification package `{schema-uri}.zip` (folder `samples`).
+The samples are part of the specification package `{spec-zip}` (folder `samples`).
 
 === pr-table.xml – car park tables
 

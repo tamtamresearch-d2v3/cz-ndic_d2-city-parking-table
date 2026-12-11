@@ -98,6 +98,32 @@ Each car park is one element `hierarchyElementGeneral` of the type `prk:Place`:
 include::{samplesdir}/pr-table.xml[tag=place,indent=0]
 ----
 
+[[zpracovani]]
+=== Processing by the consumer
+
+* *Tables:* the publication contains the tables of park-and-ride and other car parks, each with an identifier and
+  a version; a car park missing from a new table version has been removed, an unchanged car park keeps its
+  identifier and version (<<tabulka>>).
+* *Link to the status:* the status publication `x-format:cz-ndic_d2-city-parking-status-v1.0` refers to the table
+  and the car park by identifier and version.
+* *Location:* the point `coordinatesForDisplay` is used for display; the linear methods describe the road section
+  on which the point lies (<<polohy>>).
+* *Optional data:* capacity, operator and operating hours are given if known; missing data are unknown
+  (<<parkoviste>>).
+include::{kitdir}/shared/en/zpracovani.adoc[]
+
+[[validace]]
+=== Validation
+
+include::{kitdir}/shared/en/validace.adoc[]
+* uniqueness of the table and car park identifiers; each table and car park has an identifier and a version
+  (<<tabulka>>),
+* `layer` = `0` and `type` = `place`; for a park-and-ride car park `operatingPattern` of type
+  `prk:UsageScenario` with `type` = `parkAndRide` (<<parkoviste>>),
+* the location: `loc:SingleRoadLinearLocation` with `coordinatesForDisplay`, OpenLR only with `firstDirection` and
+  one Global Network section (two only at the boundary of sections); the point lies on the described section
+  (<<polohy>>).
+
 [[polohy]]
 == Location referencing
 
